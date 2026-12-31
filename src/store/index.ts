@@ -1,0 +1,21 @@
+import { createPinia, setActivePinia } from 'pinia'
+import { createPersistedState } from 'pinia-plugin-persistedstate'
+
+const store = createPinia()
+store.use(
+  createPersistedState({
+    storage: {
+      getItem: uni.getStorageSync,
+      setItem: uni.setStorageSync,
+    },
+  }),
+)
+setActivePinia(store)
+
+export default store
+
+export * from './cards'
+export * from './chat'
+export * from './flow'
+export * from './role'
+export * from './user'
