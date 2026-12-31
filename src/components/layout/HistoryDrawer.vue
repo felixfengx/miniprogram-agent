@@ -49,12 +49,15 @@ function handleNewChat() {
         scroll-y
         class="flex-1"
       >
-        <view class="space-y-2">
+        <view>
           <view
-            v-for="sess in chatStore.sessions"
+            v-for="(sess, index) in chatStore.sessions"
             :key="sess.id"
             class="border rounded-xl p-3"
-            :class="chatStore.sessionId === sess.id ? 'border-blue-500 bg-blue-50/50' : 'border-gray-100 bg-gray-50'"
+            :class="[
+              chatStore.sessionId === sess.id ? 'border-blue-500 bg-blue-50/50' : 'border-gray-100 bg-gray-50',
+              index < chatStore.sessions.length - 1 ? 'mb-2' : '',
+            ]"
             @click="handleSelect(sess.id)"
           >
             <view class="truncate text-sm text-gray-900 font-medium">

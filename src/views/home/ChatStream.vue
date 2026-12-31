@@ -15,11 +15,12 @@ const chatStore = useChatStore()
     scroll-y
     class="h-full flex-1"
   >
-    <view class="px-3 py-3 space-y-3">
+    <view class="box-border w-full px-3 py-3">
       <MessageBubble
-        v-for="msg in chatStore.messages"
+        v-for="(msg, index) in chatStore.messages"
         :key="msg.id"
         :message="msg"
+        :last="index === chatStore.messages.length - 1"
         @card-action="(c) => emit('cardAction', c)"
       />
     </view>

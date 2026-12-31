@@ -4,6 +4,7 @@ import InlineActionCard from './InlineActionCard.vue'
 
 defineProps<{
   message: ChatMessage
+  last?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -13,11 +14,11 @@ const emit = defineEmits<{
 
 <template>
   <view
-    class="w-full flex"
-    :class="message.sender === 'user' ? 'justify-end' : 'justify-start'"
+    class="message-row flex"
+    :class="[message.sender === 'user' ? 'justify-end' : 'justify-start', { 'message-row--last': last }]"
   >
     <view
-      class="max-w-82% rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed"
+      class="message-bubble rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed"
       :class="message.sender === 'user' ? 'bg-blue-600 text-white rounded-br-sm' : 'bg-white text-gray-800 border border-gray-100 rounded-bl-sm shadow-sm'"
     >
       <text>{{ message.content || (message.streaming ? '思考中…' : '') }}</text>
@@ -35,3 +36,22 @@ const emit = defineEmits<{
     </view>
   </view>
 </template>
+
+<style scoped>
+.message-row {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 24rpx;
+}
+
+.message-row--last {
+  margin-bottom: 0;
+}
+
+.message-bubble {
+  box-sizing: border-box;
+  max-width: 82%;
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+</style>

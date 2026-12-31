@@ -69,11 +69,11 @@ function onSelectMoreAction(payload: { item: { value?: string } }) {
 </script>
 
 <template>
-  <view class="relative w-full border-t border-gray-100 bg-white px-3 pt-2 pb-safe">
+  <view class="bottom-dock">
     <!-- 录音浮层：松开发送 · 上滑取消 -->
     <view
       v-if="isRecording"
-      class="fixed bottom-24 left-0 right-0 z-50 px-6"
+      class="dock-box fixed bottom-24 left-0 right-0 z-50 px-6"
     >
       <view
         class="rounded-2xl px-5 py-4 text-center shadow-lg"
@@ -88,10 +88,11 @@ function onSelectMoreAction(payload: { item: { value?: string } }) {
       </view>
     </view>
 
-    <view class="flex items-center gap-2 pb-2">
+    <view class="dock-row">
       <!-- 左：切换键盘 / 语音 -->
       <view
-        class="h-10 w-10 center shrink-0 rounded-full bg-gray-100 active:bg-gray-200"
+        class="dock-side-button dock-side-button--left active:bg-gray-200"
+        aria-label="切换输入方式"
         @click="toggleMode"
       >
         <text
@@ -103,7 +104,7 @@ function onSelectMoreAction(payload: { item: { value?: string } }) {
       <!-- 中：默认大号语音条 / 文本输入框 -->
       <view
         v-if="inputMode === 'voice'"
-        class="h-11 center flex-1 select-none rounded-full transition-colors"
+        class="dock-main center select-none rounded-full transition-colors"
         :class="isRecording ? (isCancelling ? 'bg-red-500 text-white' : 'bg-blue-700 text-white') : 'bg-blue-600 text-white active:bg-blue-700'"
         @touchstart.prevent="onVoiceTouchStart"
         @touchmove.prevent="onVoiceTouchMove"
@@ -116,11 +117,11 @@ function onSelectMoreAction(payload: { item: { value?: string } }) {
 
       <view
         v-else
-        class="h-11 flex flex-1 items-center rounded-full bg-gray-100 px-3"
+        class="dock-main flex items-center rounded-full bg-gray-100 px-3"
       >
         <input
           v-model="draftText"
-          class="flex-1 bg-transparent text-sm text-gray-900"
+          class="dock-input bg-transparent text-sm text-gray-900"
           placeholder="问小运，例如：今天有哪几单要提？"
           confirm-type="send"
           :disabled="disabled"
@@ -128,7 +129,7 @@ function onSelectMoreAction(payload: { item: { value?: string } }) {
         >
         <view
           v-if="draftText.trim()"
-          class="ml-2 rounded-full bg-blue-600 px-3 py-1 text-xs text-white font-medium"
+          class="ml-2 shrink-0 rounded-full bg-blue-600 px-3 py-1 text-xs text-white font-medium"
           @click="submitText"
         >
           <text>发送</text>
@@ -137,7 +138,8 @@ function onSelectMoreAction(payload: { item: { value?: string } }) {
 
       <!-- 右：+ 更多（拍照 / 相册） -->
       <view
-        class="h-10 w-10 center shrink-0 rounded-full bg-gray-100 active:bg-gray-200"
+        class="dock-side-button active:bg-gray-200"
+        aria-label="更多"
         @click="showMoreActions = true"
       >
         <text class="i-carbon-add text-xl text-gray-700" />
@@ -152,3 +154,64 @@ function onSelectMoreAction(payload: { item: { value?: string } }) {
     />
   </view>
 </template>
+
+<style scoped>
+.bottom-dock {
+  position: relative;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + constant(safe-area-inset-bottom));
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background-color: #fff;
+  border-top: 1px solid #f3f4f6;
+}
+
+.dock-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.dock-side-button {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 80rpx;
+  align-items: center;
+  justify-content: center;
+  width: 80rpx;
+  height: 80rpx;
+  background-color: #f3f4f6;
+  border-radius: 50%;
+}
+
+.dock-side-button--left {
+  margin-right: 16rpx;
+}
+
+.dock-main {
+  box-sizing: border-box;
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 88rpx;
+  margin-right: 16rpx;
+  overflow: hidden;
+}
+
+.dock-input {
+  box-sizing: border-box;
+  flex: 1;
+  width: 0;
+  min-width: 0;
+}
+
+.dock-box {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+</style>

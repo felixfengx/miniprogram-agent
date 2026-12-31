@@ -3,6 +3,7 @@ import type { ActionCardItem } from '@/types'
 
 defineProps<{
   card: ActionCardItem
+  last?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -11,9 +12,12 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <view class="border border-gray-100 rounded-2xl bg-white p-3.5 shadow-sm">
-    <view class="mb-1.5 flex items-center justify-between">
-      <view class="flex items-center gap-1.5">
+  <view
+    class="action-card border border-gray-100 rounded-2xl bg-white p-3.5 shadow-sm"
+    :class="{ 'action-card--last': last }"
+  >
+    <view class="mb-1.5 flex flex-wrap items-center justify-between">
+      <view class="min-w-0 flex flex-wrap items-center gap-1.5">
         <view
           class="rounded-md px-2 py-0.5 text-2xs font-medium"
           :class="card.priority === 'urgent' ? 'bg-amber-50 text-amber-700' : 'bg-blue-50 text-blue-700'"
@@ -60,3 +64,17 @@ const emit = defineEmits<{
     </view>
   </view>
 </template>
+
+<style scoped>
+.action-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 24rpx;
+  word-break: break-all;
+}
+
+.action-card--last {
+  margin-bottom: 0;
+}
+</style>

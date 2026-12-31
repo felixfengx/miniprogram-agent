@@ -9,8 +9,8 @@ const flowStore = useFlowStore()
 </script>
 
 <template>
-  <view class="space-y-3">
-    <view class="border border-amber-100 rounded-xl bg-amber-50 p-3">
+  <view>
+    <view class="mb-3 border border-amber-100 rounded-xl bg-amber-50 p-3">
       <view class="text-xs text-amber-800 font-semibold">
         <text>AI 照片预检占位</text>
       </view>

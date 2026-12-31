@@ -108,11 +108,12 @@ function handleBindAccount(role: UserRole) {
         <view class="mb-2 text-xs text-gray-500 font-medium">
           <text>小程序账号绑定</text>
         </view>
-        <view class="rounded-xl bg-gray-50 divide-y divide-gray-100">
+        <view class="rounded-xl bg-gray-50">
           <view
-            v-for="opt in ROLE_OPTIONS"
+            v-for="(opt, index) in ROLE_OPTIONS"
             :key="opt.key"
             class="flex items-center justify-between px-3 py-2.5"
+            :class="index > 0 ? 'account-binding--divided' : ''"
           >
             <view>
               <text class="text-sm text-gray-800">{{ opt.name }}</text>
@@ -156,11 +157,12 @@ function handleBindAccount(role: UserRole) {
         <view class="mb-2 text-xs text-gray-500 font-medium">
           <text>小运能帮你做什么（{{ roleStore.roleConfig.roleLabel }}）</text>
         </view>
-        <view class="rounded-xl bg-blue-50/60 px-3 py-2.5 space-y-1.5">
+        <view class="rounded-xl bg-blue-50/60 px-3 py-2.5">
           <view
             v-for="(item, idx) in capabilitiesByRole[roleStore.currentRole]"
             :key="idx"
             class="text-xs text-gray-700 leading-relaxed"
+            :class="idx < capabilitiesByRole[roleStore.currentRole].length - 1 ? 'mb-1.5' : ''"
           >
             <text>• {{ item }}</text>
           </view>
@@ -169,3 +171,9 @@ function handleBindAccount(role: UserRole) {
     </view>
   </wd-popup>
 </template>
+
+<style scoped>
+.account-binding--divided {
+  border-top: 1px solid #f3f4f6;
+}
+</style>

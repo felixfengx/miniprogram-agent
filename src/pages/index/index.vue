@@ -83,7 +83,7 @@ function handlePickMedia(source: 'camera' | 'album') {
 </script>
 
 <template>
-  <view class="h-screen flex flex-col overflow-hidden bg-#F5F7FA">
+  <view class="home-page flex flex-col overflow-hidden bg-#F5F7FA">
     <!-- 顶部自定义导航栏（已避让微信胶囊） -->
     <AgentHeader
       @open-history="historyVisible = true"
@@ -103,14 +103,14 @@ function handlePickMedia(source: 'camera' | 'album') {
       <!-- 折叠的最近一句对话预览：点击切入对话状态 -->
       <view
         v-if="chatStore.latestMessage"
-        class="mx-3 mb-2 flex items-center justify-between gap-2 border border-gray-100 rounded-2xl bg-white px-3.5 py-2.5 shadow-sm"
+        class="chat-preview border border-gray-100 rounded-2xl bg-white shadow-sm"
         @click="chatStore.setViewState('chat')"
       >
-        <view class="min-w-0 flex items-center gap-2">
-          <text class="i-carbon-chat shrink-0 text-sm text-blue-600" />
-          <text class="truncate text-xs text-gray-600">{{ chatStore.latestMessage.content }}</text>
+        <view class="chat-preview__content">
+          <text class="i-carbon-chat mr-2 shrink-0 text-sm text-blue-600" />
+          <text class="chat-preview__text text-xs text-gray-600">{{ chatStore.latestMessage.content }}</text>
         </view>
-        <text class="shrink-0 text-2xs text-blue-600">展开对话 ▴</text>
+        <text class="ml-2 shrink-0 text-2xs text-blue-600">展开对话 ▴</text>
       </view>
     </template>
 
@@ -148,3 +148,39 @@ function handlePickMedia(source: 'camera' | 'album') {
     <HistoryDrawer v-model="historyVisible" />
   </view>
 </template>
+
+<style scoped>
+.home-page {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100vh;
+}
+
+.chat-preview {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 24rpx 16rpx;
+  padding: 20rpx 28rpx;
+}
+
+.chat-preview__content {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.chat-preview__text {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+</style>
