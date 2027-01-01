@@ -1,14 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useRoleStore } from '@/store'
 
 const emit = defineEmits<{
   openHistory: []
   openProfile: []
   newChat: []
 }>()
-
-const roleStore = useRoleStore()
 
 const windowWidth = ref(375)
 const capsuleTop = ref(26)
@@ -77,18 +74,6 @@ const buttonStyle = computed(() => ({
         @click="emit('openProfile')"
       >
         <text>运</text>
-      </view>
-      <text
-        class="agent-header__name"
-        @click="emit('openProfile')"
-      >
-        小运
-      </text>
-      <view
-        class="agent-header__role"
-        @click="emit('openProfile')"
-      >
-        <text class="agent-header__role-text">{{ roleStore.roleConfig.roleLabel }} ▾</text>
       </view>
     </view>
 
@@ -161,38 +146,5 @@ const buttonStyle = computed(() => ({
   color: #fff;
   background-color: #2563eb;
   border-radius: 50%;
-}
-
-.agent-header__name {
-  display: block;
-  max-width: 100%;
-  margin-top: 6rpx;
-  overflow: hidden;
-  font-size: 30rpx;
-  font-weight: 600;
-  line-height: 40rpx;
-  color: #111827;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.agent-header__role {
-  box-sizing: border-box;
-  max-width: 100%;
-  margin-top: 4rpx;
-  padding: 2rpx 16rpx;
-  background-color: #eaf1ff;
-  border-radius: 999rpx;
-}
-
-.agent-header__role-text {
-  display: block;
-  overflow: hidden;
-  font-size: 22rpx;
-  font-weight: 500;
-  line-height: 30rpx;
-  color: #2563eb;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 </style>
