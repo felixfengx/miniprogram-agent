@@ -89,7 +89,12 @@ function handlePickMedia(source: 'camera' | 'album') {
     />
 
     <!-- 统一滚动流：顶部今日清单，下方接对话消息 -->
-    <ChatStream @card-action="handleCardAction" />
+    <view class="home-page__stream">
+      <ChatStream
+        class="home-page__stream-comp"
+        @card-action="handleCardAction"
+      />
+    </view>
 
     <!-- 半屏办事面板（停在 BottomDock 上方，不遮挡输入框） -->
     <TaskSheet @jump-mini-program="handleJumpFromSheet" />
@@ -116,5 +121,20 @@ function handlePickMedia(source: 'camera' | 'album') {
   height: 100vh;
   overflow: hidden;
   background-color: #f5f7fa;
+}
+
+.home-page__stream {
+  box-sizing: border-box;
+  flex: 1;
+  width: 100%;
+  height: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.home-page__stream-comp {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 </style>

@@ -84,12 +84,16 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .home-stream {
   box-sizing: border-box;
-  flex: 1;
   width: 100%;
-  height: 0;
-  min-height: 0;
+  height: 100%;
 }
 
 .home-stream__content {
