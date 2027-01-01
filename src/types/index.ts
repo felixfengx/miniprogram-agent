@@ -1,20 +1,14 @@
 export type UserRole = 'driver' | 'deliver' | 'consignee'
 
-export type HomeViewState = 'today' | 'chat'
-
-export type CardPriority = 'urgent' | 'normal' | 'low'
-
-export type CardStatus = 'pending' | 'paused' | 'submitted' | 'done'
+export type CardStatus = 'pending' | 'paused' | 'done'
 
 export interface ActionCardItem {
   id: string
   role: UserRole
+  /** 办事面板标题 */
   tag: string
   title: string
-  subtitle: string
-  statusText?: string
   status: CardStatus
-  priority: CardPriority
   actionLabel: string
   /** 触发动作类型：打开半屏办事面板或跳转原小程序 */
   actionType: 'sheet' | 'miniprogram' | 'chat'

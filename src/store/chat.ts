@@ -1,6 +1,6 @@
-import type { ActionCardItem, ChatMessage, ChatSessionSummary, HomeViewState } from '@/types'
+import type { ActionCardItem, ChatMessage, ChatSessionSummary } from '@/types'
 import { defineStore } from 'pinia'
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useRoleStore } from './role'
 
 function createId(prefix: string): string {
@@ -9,7 +9,6 @@ function createId(prefix: string): string {
 
 export const useChatStore = defineStore('chat', () => {
   const roleStore = useRoleStore()
-  const viewState = ref<HomeViewState>('today')
   const sessionId = ref<string>('sess_default')
   const streaming = ref<boolean>(false)
 
@@ -38,16 +37,6 @@ export const useChatStore = defineStore('chat', () => {
       preview: '运单 YD2026122905 核减明细说明',
     },
   ])
-
-  const latestMessage = computed<ChatMessage | null>(() => {
-    if (messages.value.length === 0)
-      return null
-    return messages.value[messages.value.length - 1]
-  })
-
-  function setViewState(next: HomeViewState) {
-    viewState.value = next
-  }
 
   function addUserMessage(content: string, voice?: { tempFilePath: string, durationMs: number }): ChatMessage {
     const msg: ChatMessage = {
@@ -114,22 +103,17 @@ export const useChatStore = defineStore('chat', () => {
       updatedAt: Date.now(),
       preview: '已开启新对话',
     })
-    viewState.value = 'today'
   }
 
   function selectSession(id: string) {
     sessionId.value = id
-    viewState.value = 'chat'
   }
 
   return {
-    viewState,
     sessionId,
     streaming,
     messages,
     sessions,
-    latestMessage,
-    setViewState,
     addUserMessage,
     createAssistantPlaceholder,
     appendAssistantDelta,

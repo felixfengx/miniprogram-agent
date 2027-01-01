@@ -33,7 +33,6 @@ export function useChatStream() {
       flowStore.collapseToBar()
     }
 
-    chatStore.setViewState('chat')
     chatStore.addUserMessage(trimmed)
 
     abort()
@@ -78,7 +77,6 @@ export function useChatStream() {
     if (flowStore.sheetVisible) {
       flowStore.collapseToBar()
     }
-    chatStore.setViewState('chat')
     const sec = Math.max(1, Math.round(payload.durationMs / 1000))
     chatStore.addUserMessage(`[语音 ${sec}″（待接入识别）]`, payload)
   }

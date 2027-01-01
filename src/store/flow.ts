@@ -30,7 +30,7 @@ export const useFlowStore = defineStore('flow', () => {
     if (activeFlow.value.status === 'paused') {
       activeFlow.value.status = 'running'
       if (activeFlow.value.cardId) {
-        cardsStore.updateCardStatus(activeFlow.value.cardId, 'pending', '继续办理中')
+        cardsStore.updateCardStatus(activeFlow.value.cardId, 'pending')
       }
     }
     sheetVisible.value = true
@@ -46,7 +46,7 @@ export const useFlowStore = defineStore('flow', () => {
     activeFlow.value.status = 'paused'
     sheetVisible.value = false
     if (activeFlow.value.cardId) {
-      cardsStore.updateCardStatus(activeFlow.value.cardId, 'paused', '已暂停')
+      cardsStore.updateCardStatus(activeFlow.value.cardId, 'paused')
     }
   }
 
@@ -60,7 +60,7 @@ export const useFlowStore = defineStore('flow', () => {
 
   function finishFlow() {
     if (activeFlow.value?.cardId) {
-      cardsStore.updateCardStatus(activeFlow.value.cardId, 'submitted', '已提交')
+      cardsStore.updateCardStatus(activeFlow.value.cardId, 'done')
     }
     activeFlow.value = null
     sheetVisible.value = false
